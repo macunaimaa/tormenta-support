@@ -1,0 +1,232 @@
+/* Tokens from the iPhone interface in Style.h. */
+@font-face {
+  font-family: Barlow;
+  src: url("assets/Barlow-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("assets/Barlow-BlackItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --deep: #071c32;
+  --ink: #0a2036;
+  --foam: #fff9e7;
+  --mist: #c2d6e2;
+  --sun: #ffdf44;
+  --sea: #60f2dd;
+  --line: #365875;
+  --board: #112f4c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--mist);
+  font: 1.075rem/1.63 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+#en-us { display: none; }
+#en-us:target { display: block; }
+#en-us:target ~ #pt-br { display: none; }
+article:focus { outline: none; }
+a { color: var(--sea); text-underline-offset: .19em; }
+a:hover { color: var(--foam); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 2px; }
+strong { color: var(--foam); }
+h1, h2, p { margin: 0; }
+h1, .brand, .action {
+  font: italic 900 1rem/1 Barlow, -apple-system, sans-serif;
+  text-transform: uppercase;
+}
+h1 {
+  color: var(--foam);
+  font-size: clamp(2.25rem, 6.4vw, 5.25rem);
+  line-height: .98;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+h2, summary, .kicker, nav, .language {
+  font: 700 1rem/1.2 Barlow, -apple-system, sans-serif;
+}
+h2 {
+  margin-bottom: .72rem;
+  font-size: clamp(1.56rem, 3vw, 2rem);
+  color: var(--foam);
+  text-wrap: balance;
+}
+section + section { margin-top: 2.25rem; }
+p + p, ol + p { margin-top: .85rem; }
+ol { padding-inline-start: 1.5rem; }
+li + li { margin-top: .72em; }
+li::marker { color: var(--sun); font-weight: bold; }
+.frame { width: min(70rem, 90%); margin-inline: auto; }
+header, nav, .brand, .language, footer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+header { padding: 1.05rem 0; }
+header a, footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+}
+header a { color: var(--mist); text-decoration: none; }
+header a[aria-current] {
+  color: var(--foam);
+  text-decoration: underline;
+  text-underline-offset: .48em;
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: .16em;
+}
+.brand {
+  gap: .62rem;
+  color: var(--sun);
+  font-size: 1.55rem;
+  letter-spacing: -.02em;
+  margin-inline-end: auto;
+}
+.brand img { width: 2.9rem; height: 2.9rem; border-radius: 23%; }
+.language {
+  gap: .45rem;
+  color: var(--sea);
+  padding-inline-start: 1.5rem;
+  border-inline-start: 1px solid var(--line);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 21rem;
+  padding: clamp(2rem, 6vw, 4.25rem) 0;
+  border-block: 1px solid var(--line);
+  background: var(--ink);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 31%;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--ink), transparent 54%),
+              url("assets/Porto.png") center 39% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hero .intro { max-width: 52%; }
+.kicker {
+  color: var(--sun);
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  margin-bottom: .85rem;
+}
+.dek {
+  color: var(--foam);
+  font-size: clamp(1.1rem, 1.7vw, 1.27rem);
+  margin-top: 1rem;
+  line-height: 1.5;
+  max-width: 35ch;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: 1.5rem;
+  padding: .85rem 1.35rem;
+  font-size: 1.13rem;
+  text-decoration: none;
+  background: var(--sun);
+  color: var(--deep);
+  border-radius: .38rem;
+  border-bottom: .2rem solid #d99c16;
+}
+.action:hover, .action:focus-visible { color: var(--ink); background: var(--foam); }
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.25rem, 6vw, 4rem);
+}
+aside {
+  background: var(--board);
+  padding: clamp(1.2rem, 2.8vw, 2rem);
+  border-top: .22rem solid var(--sea);
+}
+aside h2 { font-size: 1.45rem; }
+aside a { display: inline-block; padding-block: .6rem; }
+aside p { font-size: 1rem; }
+aside .contact { color: var(--sun); font-weight: 700; }
+aside .public { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: .5rem; }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--foam);
+  position: relative;
+  padding: 1.1rem 2.4rem 1.1rem 0;
+  font-size: 1.28rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  width: .65rem;
+  height: .65rem;
+  border: solid var(--sea);
+  border-width: 0 .16rem .16rem 0;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 1.32rem;
+  right: .6rem;
+}
+summary:hover, details[open] summary { color: var(--sun); }
+details[open] summary::after { transform: rotate(225deg); top: 1.61rem; }
+details > :last-child { margin-bottom: 1.5rem; }
+details ol { margin-top: 0; }
+footer {
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-size: .93rem;
+  padding: 1.15rem 0 2rem;
+  border-top: 1px solid var(--line);
+}
+footer span { margin-inline-end: auto; }
+@media (max-width: 50rem) {
+  .body { grid-template-columns: 1fr; }
+  aside { order: -1; }
+  .hero { min-height: 0; padding-top: 42vw; padding-bottom: 2rem; }
+  .hero::before {
+    inset: 0 0 auto;
+    height: 48vw;
+    background: linear-gradient(0deg, var(--ink), transparent 49%),
+                url("assets/Porto.png") center 39% / cover no-repeat;
+  }
+  .hero .intro { max-width: 100%; }
+  .dek { max-width: 42ch; }
+  .kicker { font-size: .8rem; }
+  .language { padding-inline-start: 1rem; }
+  header, nav { gap: 1rem; }
+}
+@media (max-width: 40rem) {
+  header { flex-wrap: wrap; gap: .25rem .75rem; padding: .7rem 0 0; }
+  .brand { font-size: 1.28rem; }
+  .brand img { width: 2.3rem; height: 2.3rem; }
+  .language { border: none; padding: 0; }
+  nav { order: 1; width: 100%; gap: 2rem; }
+  footer span { width: 100%; }
+  h1 { font-size: clamp(2rem, 10vw, 3.6rem); }
+}
+@media (forced-colors: active) {
+  .action, aside, summary { border: 1px solid CanvasText; }
+  .hero::before { background: none; }
+  .hero { padding-block: 2rem; }
+}
