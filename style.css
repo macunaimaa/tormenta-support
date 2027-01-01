@@ -15,14 +15,14 @@
 }
 :root {
   color-scheme: dark;
-  --deep: #071c32;
-  --ink: #0a2036;
-  --foam: #fff9e7;
-  --mist: #c2d6e2;
-  --sun: #ffdf44;
-  --sea: #60f2dd;
-  --line: #365875;
-  --board: #112f4c;
+  --deep: #051b25;
+  --ink: #092631;
+  --foam: #fff2d5;
+  --mist: #c0d8d6;
+  --sun: #ffc061;
+  --sea: #63e7c8;
+  --line: #325861;
+  --board: #10353e;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {
@@ -33,15 +33,17 @@ body {
   overflow-wrap: anywhere;
   -webkit-text-size-adjust: 100%;
 }
-#en-us { display: none; }
-#en-us:target { display: block; }
-#en-us:target ~ #pt-br { display: none; }
+/* Keep links from iOS 1.0 and App Store Connect working without scripts.
+   Home opens in English. The two unfragmented help URLs open in Portuguese. */
+.alternate { display: none; }
+.alternate:target { display: block; }
+.alternate:target ~ .default { display: none; }
 article:focus { outline: none; }
 a { color: var(--sea); text-underline-offset: .19em; }
 a:hover { color: var(--foam); }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 2px; }
 strong { color: var(--foam); }
-h1, h2, p { margin: 0; }
+h1, h2, p, figure { margin: 0; }
 h1, .brand, .action {
   font: italic 900 1rem/1 Barlow, -apple-system, sans-serif;
   text-transform: uppercase;
@@ -116,8 +118,8 @@ header a[aria-current] {
   position: absolute;
   inset: 0 0 0 31%;
   z-index: -1;
-  background: linear-gradient(90deg, var(--ink), transparent 54%),
-              url("assets/Porto.png") center 39% / cover no-repeat;
+  background: linear-gradient(90deg, var(--ink), rgba(9,38,49,.87) 24%, transparent 58%),
+              url("assets/Porto.webp") center 35% / cover no-repeat;
   image-rendering: pixelated;
 }
 .hero .intro { max-width: 52%; }
@@ -140,7 +142,6 @@ header a[aria-current] {
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  margin-top: 1.5rem;
   padding: .85rem 1.35rem;
   font-size: 1.13rem;
   text-decoration: none;
@@ -166,7 +167,7 @@ aside h2 { font-size: 1.45rem; }
 aside a { display: inline-block; padding-block: .6rem; }
 aside p { font-size: 1rem; }
 aside .contact { color: var(--sun); font-weight: 700; }
-aside .public { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: .5rem; }
+
 details { border-bottom: 1px solid var(--line); }
 summary {
   cursor: pointer;
@@ -200,7 +201,74 @@ footer {
   border-top: 1px solid var(--line);
 }
 footer span { margin-inline-end: auto; }
+
+.landing h1 { color: var(--sun); }
+.landing h1 span {
+  display: block;
+  margin-top: .28em;
+  font-size: .5em;
+  color: var(--foam);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1.4rem;
+  margin-top: 1.55rem;
+}
+.actions a:last-child { padding-block: .65rem; font-weight: 700; }
+.showcase { padding-block: clamp(2rem, 5vw, 4rem); }
+.signal {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  align-items: center;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.signal h2 {
+  margin: 0;
+  color: var(--sun);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: 1.5rem;
+}
+.shots a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  overflow: hidden;
+}
+.shots img { display: block; width: 100%; height: auto; }
+.shots a:hover { border-color: var(--sun); }
+figcaption { font-size: 1rem; margin-top: .8rem; line-height: 1.45; }
+.editions { border-top: 1px solid var(--line); padding-top: 2rem; }
+.editions p { max-width: 76ch; }
+.editions a { display: inline-block; padding-block: .8rem; }
+body:not(.landing) .hero { padding-block: 2.1rem; min-height: 0; }
+body:not(.landing) h1 { font-size: clamp(2.35rem,5vw,3.8rem); }
+body:not(.landing) .dek { font-size: 1.1rem; max-width: 46ch; }
+body:not(.landing) .hero::before { inset-inline-start: 42%; }
+
 @media (max-width: 50rem) {
+  .signal { grid-template-columns: 1fr; gap: .9rem; }
+  body:not(.landing) .hero::before { display: none; }
+  body:not(.landing) .hero { padding-block: 1.45rem; }
+  .shots {
+    grid-template-columns: repeat(3,min(73%,18rem));
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: .55rem .35rem 1.25rem;
+    margin: .5rem -.35rem 0;
+  }
+  .shots figure { scroll-snap-align: start; scroll-margin: .35rem; }
   .body { grid-template-columns: 1fr; }
   aside { order: -1; }
   .hero { min-height: 0; padding-top: 42vw; padding-bottom: 2rem; }
@@ -208,7 +276,7 @@ footer span { margin-inline-end: auto; }
     inset: 0 0 auto;
     height: 48vw;
     background: linear-gradient(0deg, var(--ink), transparent 49%),
-                url("assets/Porto.png") center 39% / cover no-repeat;
+                url("assets/Porto.webp") center 35% / cover no-repeat;
   }
   .hero .intro { max-width: 100%; }
   .dek { max-width: 42ch; }
@@ -217,6 +285,7 @@ footer span { margin-inline-end: auto; }
   header, nav { gap: 1rem; }
 }
 @media (max-width: 40rem) {
+  .landing h1 span { font-size: clamp(1.25rem, 5.8vw, 1.8rem); }
   header { flex-wrap: wrap; gap: .25rem .75rem; padding: .7rem 0 0; }
   .brand { font-size: 1.28rem; }
   .brand img { width: 2.3rem; height: 2.3rem; }
@@ -229,4 +298,32 @@ footer span { margin-inline-end: auto; }
   .action, aside, summary { border: 1px solid CanvasText; }
   .hero::before { background: none; }
   .hero { padding-block: 2rem; }
+}
+details table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+details caption {
+  text-align: start;
+  color: var(--sea);
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+details :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  text-align: end;
+  padding: .44rem .2rem;
+}
+details th { color: var(--foam); line-height: 1.2; }
+details tr > :first-child { text-align: start; }
+
+.chances { table-layout: fixed; }
+.chances tr > :first-child { width: 23%; }
+@media (max-width: 38rem) {
+  .chances { font-size: .88rem; }
+  .chances :is(th,td) { padding: .35rem .12rem; text-align: center; }
+  .chances tr > :first-child { text-align: left; }
 }
