@@ -240,7 +240,21 @@ footer span { margin-inline-end: auto; }
   gap: clamp(1rem, 3vw, 2.5rem);
   margin-top: 1.5rem;
 }
-.shots a {
+.shots video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 540 / 1170;
+  background-color: var(--ink);
+}
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.shots video, .shots a {
   display: block;
   border: 1px solid var(--line);
   border-radius: .55rem;
